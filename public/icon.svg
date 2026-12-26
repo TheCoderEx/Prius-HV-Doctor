@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0c1118" />
+  <rect x="36" y="36" width="440" height="440" rx="74" fill="#131b26" stroke="#223044" stroke-width="6" />
+  <!-- 14-block HV battery array motif -->
+  <g transform="translate(88, 126)">
+    <rect x="0" y="28" width="336" height="204" rx="22" fill="#0c1118" stroke="#2dd4bf" stroke-width="10" />
+    <rect x="118" y="4" width="100" height="24" rx="6" fill="#2dd4bf" />
+    <!-- Cell bars -->
+    <rect x="26" y="104" width="28" height="102" rx="5" fill="#10b981" />
+    <rect x="66" y="92" width="28" height="114" rx="5" fill="#10b981" />
+    <rect x="106" y="98" width="28" height="108" rx="5" fill="#10b981" />
+    <rect x="146" y="128" width="28" height="78" rx="5" fill="#f59e0b" />
+    <rect x="186" y="96" width="28" height="110" rx="5" fill="#10b981" />
+    <rect x="226" y="90" width="28" height="116" rx="5" fill="#10b981" />
+    <rect x="266" y="100" width="28" height="106" rx="5" fill="#2dd4bf" />
+    <!-- High-voltage pulse lightning -->
+    <path d="M188 46 L148 118 L180 118 L156 178 L216 98 L182 98 Z" fill="#f8fafc" opacity="0.92" />
+  </g>
+  <text x="256" y="422" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-weight="700" font-size="38" letter-spacing="4">PRIUS HV</text>
+</svg>

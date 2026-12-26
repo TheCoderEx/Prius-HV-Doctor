@@ -1,0 +1,66 @@
+name: CI & Android APK Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-web:
+    name: Typecheck, Lint, Unit Tests & PWA Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run Vitest unit & integration tests
+        run: npm test
+
+      - name: Build offline PWA bundle
+        run: npm run build
+
+      - name: Upload Web/PWA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prius-hv-doctor-web-pwa
+          path: dist/
+
+  build-android:
+    name: Build Capacitor 8 Android APK
+    runs-on: ubuntu-latest
+    needs: verify-web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Build Android Debug APK
+        run: ./build-android-apk.sh
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prius-hv-doctor-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
