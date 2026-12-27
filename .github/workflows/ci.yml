@@ -64,3 +64,27 @@ jobs:
         with:
           name: prius-hv-doctor-android-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  build-ubuntu-deb:
+    name: Build Ubuntu Desktop .deb Package
+    runs-on: ubuntu-latest
+    needs: verify-web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies & build production bundle
+        run: npm ci --legacy-peer-deps && npm run build
+
+      - name: Build Ubuntu .deb package
+        run: ./build-ubuntu-deb.sh
+
+      - name: Upload Ubuntu .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prius-hv-doctor-ubuntu-deb
+          path: prius-hv-doctor_*.deb

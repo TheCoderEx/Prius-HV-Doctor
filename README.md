@@ -16,14 +16,33 @@ Standalone hybrid battery diagnostic analyzer, guided load tester, HV cooling fa
 5. **NiMH 3-Cycle Reconditioning Tracker** — High-voltage safety checklist and persistent local logger for 3-cycle discharge (`134 V → 100 V → 84 V`) & ~350 mA top-balance recovery sessions with `.txt` export.
 6. **Hardware & Virtual Bench** — Works offline as a PWA or native Android APK via Bluetooth LE ELM327 (Veepeak OBDCheck BLE, Vgate iCar Pro, OBDLink CX), USB/Serial ELM327 (`38400` / `115200` baud), or the built-in 4-scenario Virtual Prius Bench Simulator.
 
+## Ubuntu Desktop Install (.deb)
+
+Download `prius-hv-doctor_1.0.0_all.deb` and install with:
+
+```bash
+sudo apt install ./prius-hv-doctor_1.0.0_all.deb
+```
+
+Then open **Prius HV Doctor** from your Ubuntu Applications menu or run `prius-hv-doctor` in a terminal.
+For USB ELM327 OBD-II cables, add your user to `dialout` once (then log out and back in):
+
+```bash
+sudo usermod -aG dialout $USER
+```
+
+To stop the background local server at any time: `prius-hv-doctor --stop`.
+To uninstall: `sudo apt remove prius-hv-doctor`.
+
 ## Development & Build
 
 ```bash
 npm install
-npm run dev          # Local development server
-npm run typecheck    # TypeScript check
-npm run lint         # oxlint check
-npm test             # Vitest unit & integration suite
-npm run build        # Production offline PWA build -> dist/
+npm run dev             # Local development server
+npm run typecheck       # TypeScript check
+npm run lint            # oxlint check
+npm test                # Vitest unit & integration suite
+npm run build           # Production offline PWA build -> dist/
+./build-ubuntu-deb.sh   # Native Ubuntu/Debian .deb package
 ./build-android-apk.sh  # Native Android APK build (requires Android SDK)
 ```

@@ -3,5 +3,6 @@ dist
 dev-dist
 android
 *.apk
+*.deb
 *.zip
 .DS_Store
